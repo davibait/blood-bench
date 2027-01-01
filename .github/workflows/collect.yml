@@ -1,0 +1,31 @@
+name: weekly digest
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"   # Mondays 06:00 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect news
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # optional: raises GitHub API limits
+        run: |
+          WEEK=$(date +%G-W%V)
+          python3 scripts/collect_news.py --days 7 --out "results/digests/${WEEK}.md"
+      - name: Commit digest
+        run: |
+          git config user.name "digest-bot"
+          git config user.email "actions@localhost"
+          git add results/digests/
+          git commit -m "digest: $(date +%G-W%V)" || echo "nothing to commit"
+          git push
