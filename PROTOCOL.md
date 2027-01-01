@@ -32,7 +32,7 @@ model, agent, agent config, date, machine spec.
 ### T1 — Log search CLI
 Build a grep-like tool over a 50 MB structured log corpus: fixed-string and regex modes,
 count/first-match modes, streaming stdin. Acceptance: 40 differential tests against
-`ripgrep` output (pre-written, in `results/t1/tests/`). Perf: wall time on the corpus,
+`ripgrep` output (committed to `results/t1-logsearch/tests/` before the first run). Perf: wall time on the corpus,
 fixed regex set.
 
 ### T2 — JSON query tool
@@ -61,3 +61,6 @@ languages except for the language name. No follow-up hints beyond "make the test
 ## Changelog
 
 - v1 (2026-12-31): initial protocol, tasks T1–T3.
+- v1, clarification (2027-01-01): T1 tests are not written yet; the text now says they will be
+  committed before the first run, and the folder path matches `results/README.md`. Tasks,
+  metrics and rules are unchanged, so the version stays v1.
