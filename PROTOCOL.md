@@ -1,5 +1,10 @@
 # Benchmark Protocol v1
 
+> **Update, 2027-01-01:** the agent benchmarks below (T1–T3) are postponed until we have a safe,
+> isolated environment to run them in. Benchmark #1 compares two existing programs instead, bgrep
+> and ripgrep. Its rules are fixed in the scripts in
+> [`results/b1-bgrep-ripgrep/`](results/b1-bgrep-ripgrep/).
+
 Status: **frozen on 2026-12-31**. Any change to tasks, metrics or rules bumps the version
 and is recorded at the bottom. Results are only comparable within one protocol version.
 
@@ -64,3 +69,5 @@ languages except for the language name. No follow-up hints beyond "make the test
 - v1, clarification (2027-01-01): T1 tests are not written yet; the text now says they will be
   committed before the first run, and the folder path matches `results/README.md`. Tasks,
   metrics and rules are unchanged, so the version stays v1.
+- v1, note (2027-01-01): T1–T3 postponed until a safe, isolated environment is ready. Benchmark #1
+  (bgrep vs ripgrep) runs outside this protocol. Tasks, metrics and rules are unchanged.
